@@ -106,8 +106,9 @@
         <li>Recommence avec le résistor de 47 kΩ, sous U ≈ 10 V, dans les deux montages.</li>
         <li>Pour chaque mesure, calcule R<sub>mes</sub> = U/I puis la valeur corrigée (r<sub>A</sub> = 2 Ω, R<sub>V</sub> = 10⁶ Ω) :<div class="formula">Amont :  R = R_mes − r_A          Aval :  R = R_mes · R_V / (R_V − R_mes)</div>Compare R<sub>mes</sub> à R et conclus : quel montage pour quelle résistance ?</li></ol>
       <h4>Partie C — Associations de résistances</h4><ol>
-        <li>En montage aval sous U ≈ 6 V, mesure successivement R₁, R₂, puis R₁ et R₂ câblés en série, puis en parallèle (R₁ sur le support 1, R₂ sur le support 2) (Partie C).</li>
-        <li>Compare les valeurs mesurées aux valeurs calculées avec les lois d'association.</li></ol>`,
+        <li>Lis les valeurs nominales de R₁ et R₂ grâce au code des couleurs.</li>
+        <li>En montage aval sous U ≈ 6 V, fais <b>2 mesures</b> : R₁ et R₂ câblés en série, puis en parallèle (R₁ sur le support 1, R₂ sur le support 2) (Partie C).</li>
+        <li>Compare les valeurs mesurées aux valeurs calculées avec les lois d'association à partir des valeurs nominales de R₁ et R₂.</li></ol>`,
     precautions: `<ul><li>Branche toujours l'ampèremètre en <b>série</b> et le voltmètre en <b>dérivation</b> ; un ampèremètre branché en dérivation crée un court-circuit.</li>
       <li>Commence par le calibre le plus grand puis descends ; ici les appareils changent de calibre automatiquement.</li>
       <li>Surveille la puissance : P = U²/R ≤ 0,5 W, soit U ≤ 3,3 V pour 22 Ω. Le simulateur signale la surchauffe.</li>
@@ -134,7 +135,7 @@
         fit: (R, rows) => rows.length ? "Compare, pour chaque résistor, R_mes à la valeur corrigée : l'écart mesure l'erreur systématique due au montage." : "Mesure chaque résistor dans les deux montages." },
       { key: "C", titre: "Associations de résistances", cols: ["n°", "Dipôle", "U (V)", "I (mA)", "R_mes (Ω)"],
         cells: (r, i) => [i + 1, r.nom, fr(r.U, 2), fmtI(r.I), fr(r.U / r.I * 1000, 1)],
-        fit: (R, rows) => { const g = k => { const l = rows.filter(r => r.k === k); return l.length ? l.reduce((s, r) => s + r.U / r.I * 1000, 0) / l.length : null; }; const r1 = g("R1"), r2 = g("R2"), s = g("S"), p = g("P"); let o = []; if (r1 != null && r2 != null) { if (s != null) o.push(`Série : mesuré ${fr(s, 1)} Ω, calculé R₁ + R₂ = ${fr(r1 + r2, 1)} Ω`); if (p != null) o.push(`Parallèle : mesuré ${fr(p, 1)} Ω, calculé R₁R₂/(R₁+R₂) = ${fr(r1 * r2 / (r1 + r2), 1)} Ω`); } return o.length ? o.join(" ; ") : "Mesure R₁, R₂, puis leurs associations série et parallèle."; } }
+        fit: (R, rows) => { const g = k => { const l = rows.filter(r => r.k === k); return l.length ? l.reduce((s, r) => s + r.U / r.I * 1000, 0) / l.length : null; }; const Pn = store.get("ohm_par", null) || {}, m1 = g("R1"), m2 = g("R2"), r1 = m1 != null ? m1 : (Pn.R1 || {}).nom, r2 = m2 != null ? m2 : (Pn.R2 || {}).nom, s = g("S"), p = g("P"), qui = m1 != null && m2 != null ? "" : " (valeurs nominales)"; let o = []; if (r1 && r2) { if (s != null) o.push(`Série : mesuré ${fr(s, 1)} Ω, calculé R₁ + R₂ = ${fr(r1 + r2, 1)} Ω${qui}`); if (p != null) o.push(`Parallèle : mesuré ${fr(p, 1)} Ω, calculé R₁R₂/(R₁+R₂) = ${fr(r1 * r2 / (r1 + r2), 1)} Ω${qui}`); } return o.length ? o.join(" ; ") : "Mesure R₁ et R₂ associés en série, puis en parallèle."; } }
     ],
     questions: ["Partie A : la caractéristique est-elle une droite passant par l'origine ? Énonce la loi d'Ohm.", "Donne R_X déduite de la pente et compare-la à la valeur du code des couleurs (écart relatif, tolérance).", "Partie B : pour le résistor de 22 Ω, quel montage donne la valeur la plus juste ? Et pour 47 kΩ ? Justifie avec r_A et R_V.", "Énonce la règle de choix du montage (comparer R à √(r_A·R_V)).", "Partie C : les lois d'association série et parallèle sont-elles vérifiées ?"],
     init(T) {

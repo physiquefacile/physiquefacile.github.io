@@ -69,14 +69,14 @@ window.TPCR = {
     parts: {
       A: { min: 6, aide: "<b>R = U / I</b> avec I en <b>ampères</b> : <b>R (Ω) = U (V) / I (mA) × 1000</b>. Ex. U = 4,70 V, I = 10,0 mA : R = 470 Ω.<br>Le graphe U = f(I) est tracé avec I en mA : sa pente est en V/mA = kΩ. <b>R<sub>X</sub> (Ω) = 1000 × pente</b>.", fill: [{ k: "R", h: "U/I (Ω)", ref: r => r.U / (r.I / 1000), tol: 0.1, warn: "R = U / I avec I en A : U ÷ (I en mA ÷ 1000)." }], plot: { x: (r, f) => r.I, y: (r, f) => r.U, xl: "I (mA)", yl: "U (V)", xmin: 0, ymin: 0, fit: true, eq: R => "U = " + R.a.toFixed(4).replace(".", ",") + " I " + (R.b < 0 ? "− " : "+ ") + Math.abs(R.b).toFixed(3).replace(".", ",") } },
       B: { min: 4, aide: "<b>R corrigée</b> (r<sub>A</sub> = 2 Ω ; R<sub>V</sub> = 1 MΩ = 10⁶ Ω) — montage <b>amont</b> : R = R<sub>mes</sub> − r<sub>A</sub>  ;  montage <b>aval</b> : 1/R = 1/R<sub>mes</sub> − 1/R<sub>V</sub>, soit R = R<sub>mes</sub>·R<sub>V</sub> / (R<sub>V</sub> − R<sub>mes</sub>).", fill: [{ k: "Rm", h: "R_mes = U/I (Ω)", ref: r => r.U / (r.I / 1000), tol: 0.1, warn: "R_mes = U / I avec I en A : U ÷ (I en mA ÷ 1000)." }, { k: "Rc", h: "R corrigée (Ω)" }] },
-      C: { min: 4, aide: "<b>R<sub>mes</sub> (Ω) = U (V) / I (mA) × 1000</b>. Série : R<sub>éq</sub> = R₁ + R₂ ; parallèle : R<sub>éq</sub> = R₁R₂ / (R₁ + R₂).", fill: [{ k: "Rm", h: "R_mes = U/I (Ω)", ref: r => r.U / (r.I / 1000), tol: 0.1, warn: "R_mes = U / I avec I en A : U ÷ (I en mA ÷ 1000)." }] }
+      C: { min: 2, aide: "<b>2 mesures</b> : R₁ et R₂ en série, puis en parallèle. <b>R<sub>mes</sub> (Ω) = U (V) / I (mA) × 1000</b>. Série : R<sub>éq</sub> = R₁ + R₂ ; parallèle : R<sub>éq</sub> = R₁R₂ / (R₁ + R₂).", fill: [{ k: "Rm", h: "R_mes = U/I (Ω)", ref: r => r.U / (r.I / 1000), tol: 0.1, warn: "R_mes = U / I avec I en A : U ÷ (I en mA ÷ 1000)." }] }
     },
     calc: [
       { k: "RX", h: "Résistance R_X = 1000 × pente de U = f(I) (I en mA sur le graphe)", u: "Ω" },
       { k: "nom", h: "Valeur nominale de X lue avec le code des couleurs", u: "Ω" },
       { k: "ecart", h: "Écart relatif entre R_X mesurée et la valeur nominale", u: "%" },
-      { k: "serie", h: "Résistance équivalente série calculée R₁ + R₂ (avec tes valeurs mesurées de R₁ et R₂)", u: "Ω" },
-      { k: "para", h: "Résistance équivalente parallèle calculée R₁R₂/(R₁+R₂)", u: "Ω" }
+      { k: "serie", h: "Résistance équivalente série calculée R₁ + R₂ (avec les valeurs nominales de R₁ et R₂, code des couleurs)", u: "Ω" },
+      { k: "para", h: "Résistance équivalente parallèle calculée R₁R₂/(R₁+R₂) (valeurs nominales)", u: "Ω" }
     ],
     qcm: [
       { q: "Pour mesurer une petite résistance (22 Ω), le montage le plus juste est :", o: ["le montage amont (longue dérivation)", "le montage aval (courte dérivation)", "les deux sont équivalents", "aucun des deux"] },
