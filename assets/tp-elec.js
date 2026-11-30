@@ -244,12 +244,17 @@
       const cv = $("#ohm-cv"), box = document.createElement("div");
       box.className = "ohm-board"; box.setAttribute("aria-label", "Paillasse : câblage du circuit"); cv.replaceWith(box);
       const ref = document.createElement("details"); ref.className = "ohm-ref"; ref.innerHTML = `<summary>Schémas de référence : montage amont (longue dérivation) et montage aval (courte dérivation)</summary>${SCHEMAS}${CABLAGE}`; box.after(ref);
+      // barre du code des couleurs, sous la paillasse : pour lire les valeurs nominales de X, R₁ et R₂
+      const CCN = ["noir", "marron", "rouge", "orange", "jaune", "vert", "bleu", "violet", "gris", "blanc"], cc = document.createElement("div"); cc.className = "ohm-cc";
+      cc.innerHTML = `<b>Code des couleurs</b><div class="ccbar">${CCN.map((n, i) => `<span class="ccs"><i style="background:${COL[n]}"></i>${i}<small>${n}</small></span>`).join("")}<span class="ccs"><i style="background:${COL.or}"></i>±5 %<small>or</small></span></div>`
+        + `<p>Anneaux 1 et 2 : <b>chiffres</b> • anneau 3 : <b>multiplicateur</b> (nombre de zéros) • anneau 4 : <b>tolérance</b>. Ex. jaune-violet-marron-or = 47 × 10¹ = <b>470 Ω ± 5 %</b>.</p>`;
+      box.after(cc);
       if (!document.getElementById("ohm-style")) {
         const st = document.createElement("style"); st.id = "ohm-style";
         st.textContent = `.ohm-board svg{width:100%;height:auto;display:block;background:var(--plot-bg);border-radius:10px;touch-action:manipulation;user-select:none}
 .ohm-board .term{cursor:pointer}.ohm-board .term:focus{outline:none}.ohm-board .term:focus .ring,.ohm-board .term.sel .ring{stroke:var(--saff);stroke-width:4}
 .ohm-board .wire{cursor:pointer}.ohm-board .wire:hover .w{stroke-width:6}.ohm-board #ohKsvg{cursor:pointer}.ohm-board .comp{cursor:grab}.ohm-board svg.mv{touch-action:none}.ohm-board .comp.drag{cursor:grabbing;opacity:.85}
-.ohm-board details{margin-top:8px}.ohm-board details summary{font-family:var(--f-head);font-weight:600;cursor:pointer;color:var(--accent)}`;
+.ohm-cc{margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--plot-bg);font-size:.9rem}.ohm-cc .ccbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}.ohm-cc .ccs{display:flex;flex-direction:column;align-items:center;min-width:44px;font-weight:700;font-family:var(--f-mono,monospace)}.ohm-cc .ccs i{display:block;width:34px;height:18px;border-radius:3px;border:1px solid #888;margin-bottom:2px}.ohm-cc .ccs small{font-weight:400;font-family:var(--f-body,inherit);font-size:.72rem;color:var(--muted)}.ohm-cc p{margin:0;color:var(--muted);font-size:.86rem}\n.ohm-board details{margin-top:8px}.ohm-board details summary{font-family:var(--f-head);font-weight:600;cursor:pointer;color:var(--accent)}`;
         document.head.appendChild(st);
       }
       const COLS = ["#c62828", "#1565c0", "#2e7d32", "#ef7d00", "#6a1b9a", "#00838f", "#5d4037", "#ad1457"];

@@ -298,7 +298,7 @@
           ${p.plot ? `<div class="graph"><canvas id="${T.id}-gr-${k}" aria-label="Graphe de la partie ${L[i]}"></canvas><p class="hint">Graphe tracé avec <b>tes</b> valeurs. ${p.plot.hint ? p.plot.hint : p.plot.join ? "Repère sur la courbe le maximum et les points où la grandeur vaut le maximum divisé par √2." : "Trace la droite moyenne et calcule sa pente toi-même."}</p></div>` : ""}
         </div></div>`; }).join("")}
       <div class="crblock"><h4>Résultats et calculs</h4><div class="calcs">
-        ${CR.calc.map(c => `<div class="calc"><label for="${T.id}-c-${c.k}">${c.h}</label><div class="cin"><input id="${T.id}-c-${c.k}" data-calc="${c.k}" inputmode="decimal"><span>${esc(c.u)}</span></div></div>`).join("")}
+        ${CR.calc.map(c => `<div class="calc"><label for="${T.id}-c-${c.k}">${c.h}</label><div class="cin"><input id="${T.id}-c-${c.k}" data-calc="${c.k}" inputmode="decimal"><span>${esc(c.u)}</span></div>${c.f ? `<p class="hint cform">${c.f}</p>` : ""}</div>`).join("")}
       </div></div>
       <div class="crblock"><h4>Questions (QCM)</h4>
         <p class="hint qcm-wait" id="${T.id}-qwait" hidden><b>Les questions apparaîtront quand tu auras cliqué sur « Commencer le TP »</b> (en haut de la paillasse).</p>
@@ -803,5 +803,5 @@
       const T = TPS.find(t => t.id === cur); if (T && !T.broken && T.tick && dt > 0) T.tick(dt); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
   }
-  window.TPCORE = { build: 84, scatter, register, start, $, css, esc, fr, gauss, store, fit, txt, linreg, chrono, isCur: id => cur === id };
+  window.TPCORE = { build: 85, scatter, register, start, $, css, esc, fr, gauss, store, fit, txt, linreg, chrono, isCur: id => cur === id };
 })();

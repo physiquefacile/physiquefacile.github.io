@@ -74,7 +74,7 @@ window.TPCR = {
     calc: [
       { k: "RX", h: "Résistance R_X = 1000 × pente de U = f(I) (I en mA sur le graphe)", u: "Ω" },
       { k: "nom", h: "Valeur nominale de X lue avec le code des couleurs", u: "Ω" },
-      { k: "ecart", h: "Écart relatif entre R_X mesurée et la valeur nominale", u: "%" },
+      { k: "ecart", h: "Écart relatif entre R_X mesurée et la valeur nominale", u: "%", f: "Écart (%) = |R<sub>X</sub> − R<sub>nom</sub>| / R<sub>nom</sub> × 100   (R<sub>X</sub> et R<sub>nom</sub> en Ω)" },
       { k: "serie", h: "Résistance équivalente série calculée R₁ + R₂ (avec les valeurs nominales de R₁ et R₂, code des couleurs)", u: "Ω" },
       { k: "para", h: "Résistance équivalente parallèle calculée R₁R₂/(R₁+R₂) (valeurs nominales)", u: "Ω" }
     ],
