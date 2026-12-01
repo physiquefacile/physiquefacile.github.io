@@ -142,7 +142,7 @@
       let P = store.get("ohm_par", null);
       const newSet = () => { const E = [100, 150, 220, 330, 470, 680, 1000]; const nx = E[Math.floor(Math.random() * E.length)]; const tol = () => 1 + (Math.random() * 2 - 1) * 0.045;
         P = { X: { nom: nx, R: nx * tol() }, F: { nom: 22, R: 22 * tol() }, G: { nom: 47000, R: 47000 * tol() }, R1: { nom: 220, R: 220 * tol() }, R2: { nom: 330, R: 330 * tol() } }; store.set("ohm_par", P); };
-      if (!P) newSet();
+      if (!P || ["X", "F", "G", "R1", "R2"].some(k => !P[k] || !(P[k].R > 0))) newSet();   // matériel absent ou incomplet : jeu local (le correcteur renvoie normalement le matériel complet)
       const RG = 0.5, RK = 1e-4, IMAX = 1.0;            // résistance interne du générateur, de l'interrupteur fermé ; courant de court-circuit (fusible)
       const NOMS = { X: "Résistor X (inconnu)", F: "Résistor 22 Ω", G: "Résistor 47 kΩ", R1: "R₁", R2: "R₂" };
       const label = k => ({ X: "X", F: "22 Ω", G: "47 kΩ", R1: "R₁", R2: "R₂", S: "R₁ + R₂ (série)", P: "R₁ // R₂" }[k]);
