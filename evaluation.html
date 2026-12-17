@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<script src="assets/config.js"></script>
+<script src="assets/acces.js"></script>
+<title>Évaluation du module — Phénomènes physiques</title>
+<meta name="theme-color" content="#1B2A41">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+main .wrap{padding-block:20px 40px;display:grid;gap:16px;max-width:820px}
+.note{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.note b{font-family:var(--f-head)}
+.sec{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 16px 10px}
+.sec h2{font-family:var(--f-head);font-size:1.05rem;margin:10px 0 4px;color:var(--fg)}
+.sec .sub{font-family:var(--f-head);font-size:.82rem;color:var(--muted);margin:0 0 4px}
+.q{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:8px;min-width:0}
+.q:first-of-type{border-top:0}
+.q .lab{font-family:var(--f-head);font-size:.95rem;font-weight:500}
+.q .lab .n{color:var(--accent);font-weight:700;margin-right:4px}
+.q.miss .lab{color:var(--ko)}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:360px}
+.scale label,.opts label{position:relative}
+.scale input,.opts input{position:absolute;opacity:0;pointer-events:none}
+.scale span{display:grid;place-items:center;height:44px;border:1px solid var(--line);border-radius:9px;font-family:var(--f-head);font-weight:600;cursor:pointer;background:var(--bg)}
+.scale input:checked+span,.opts input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.scale input:focus-visible+span,.opts input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.ends{display:flex;justify-content:space-between;max-width:360px;font-family:var(--f-head);font-size:.76rem;color:var(--muted)}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts span{display:inline-block;padding:9px 13px;border:1px solid var(--line);border-radius:999px;font-family:var(--f-head);font-size:.88rem;cursor:pointer;background:var(--bg)}
+.ten span{min-width:40px;text-align:center;padding:9px 0}
+.mx{display:grid;gap:10px}
+.mx .row{display:grid;gap:6px}
+.mx .row b{font-family:var(--f-head);font-weight:500;font-size:.9rem}
+textarea{width:100%;min-height:96px;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--fg);resize:vertical}
+.send{display:grid;gap:10px;justify-items:start}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);font-size:1rem;padding:12px 22px;font-weight:600}
+.msg{font-family:var(--f-head);font-size:.92rem}.msg.bad{color:var(--ko)}.msg.ok{color:var(--ok)}
+.merci{background:var(--ok-bg);color:var(--fg);border-radius:12px;padding:22px;font-family:var(--f-head);text-align:center;display:grid;gap:6px}
+.merci b{font-size:1.25rem;color:var(--ok)}
+.prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;font-family:var(--f-head);font-size:.82rem;color:var(--muted)}
+.prog i{display:block;height:5px;border-radius:3px;background:var(--line);margin-top:4px;overflow:hidden}.prog i b{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <a class="back" href="./">← Retour aux cours</a>
+  <h1>Évaluation du module Phénomènes physiques</h1>
+  <p>Bachelor 1 · Tronc commun · EPF Dakar · Décembre 2026</p>
+</div></header>
+
+<main><div class="wrap">
+  <div class="note"><b>Questionnaire anonyme.</b> Ta connexion sert seulement à vérifier que chacun répond une seule fois : tes réponses sont enregistrées <b>sans ton nom ni ton numéro de carte</b>. Il porte sur ce qui a été fait : chapitres 1 à 3, théorème de Thévenin (chapitre 4), TD1 à TD3, TP4 et TP6 sur PhysiqueFacile, et le devoir surveillé. Durée : 8 à 10 minutes.</div>
+  <div id="zone"><p class="msg">Chargement…</p></div>
+</div></main>
+
+<script>
+(function () {
+  "use strict";
+  const ACC = ["Pas du tout d'accord", "Tout à fait d'accord"];
+  const S = [
+    { t: "1. Vous et le module", q: [
+      { id: "seances", k: "c", l: "Combien de séances avez-vous suivies ?", o: ["Toutes", "Presque toutes", "Environ la moitié", "Moins de la moitié"] },
+      { id: "travail", k: "c", l: "Temps de travail personnel par semaine pour ce module", o: ["Moins d'1 h", "1 à 2 h", "2 à 4 h", "Plus de 4 h"] } ] },
+    { t: "2. Le contenu du cours", s: "1 = pas du tout d'accord · 5 = tout à fait d'accord", q: [
+      { id: "objectifs", k: "s", l: "Les objectifs du module ont été présentés clairement dès le début." },
+      { id: "niveau", k: "s", l: "Le niveau du cours était adapté à ma formation." },
+      { id: "volume", k: "s", l: "Le volume horaire (30 h) a permis de bien traiter les notions vues." },
+      { id: "maitrise", k: "m", l: "Votre niveau de maîtrise pour chaque partie du cours", o: ["Faible", "Moyen", "Bon", "Très bon"], r: [
+        ["ch1", "Ch. 1 : Grandeurs et lois de base (charge, courant, tension, puissance, loi d'Ohm, loi de Joule)"],
+        ["ch2", "Ch. 2 : Composants électriques (code des couleurs, associations, condensateurs, bobines, sources)"],
+        ["ch3", "Ch. 3 : Lois de Kirchhoff et ponts diviseurs de tension et de courant"],
+        ["ch4", "Ch. 4 : Théorème de Thévenin"] ] },
+      { id: "difficile", k: "t", l: "Quelle partie vous a paru la plus difficile, et pourquoi ?", opt: true } ] },
+    { t: "3. L'enseignement", s: "1 = pas du tout d'accord · 5 = tout à fait d'accord", q: [
+      { id: "clarte", k: "s", l: "Les explications de l'enseignant étaient claires." },
+      { id: "rythme", k: "s", l: "Le rythme du cours était adapté." },
+      { id: "exemples", k: "s", l: "Les exemples et applications aidaient à comprendre." },
+      { id: "supports", k: "s", l: "Les supports (diaporamas, cours PDF) étaient utiles." },
+      { id: "dispo", k: "s", l: "L'enseignant était disponible pour répondre aux questions, en classe ou par mail." } ] },
+    { t: "4. Les travaux dirigés", s: "1 = pas du tout d'accord · 5 = tout à fait d'accord", q: [
+      { id: "td_lien", k: "s", l: "Les exercices de TD (TD1 à TD3) étaient en lien avec le cours." },
+      { id: "td_corr", k: "s", l: "Les corrections de TD étaient détaillées et utiles." },
+      { id: "td_prep", k: "c", l: "J'ai préparé les TD avant les séances", o: ["Toujours", "Souvent", "Rarement", "Jamais"] } ] },
+    { t: "5. Les TP virtuels sur PhysiqueFacile (TP4 et TP6)", s: "1 = pas du tout d'accord · 5 = tout à fait d'accord", q: [
+      { id: "tp_acces", k: "s", l: "La plateforme était facile d'accès (connexion, navigation)." },
+      { id: "tp_consignes", k: "s", l: "Les consignes et protocoles du TP4 (mesures de résistances) et du TP6 (mesures au multimètre) étaient clairs." },
+      { id: "tp_simu", k: "s", l: "Le simulateur (multimètre, branchements, calibres) ressemblait à une vraie manipulation." },
+      { id: "tp_entrain", k: "s", l: "Les entraînements avant le test m'ont aidé à progresser." },
+      { id: "tp_corr", k: "s", l: "La correction détaillée après le test m'a aidé à comprendre mes erreurs." },
+      { id: "tp_cours", k: "s", l: "Les TP m'ont aidé à mieux comprendre le cours (loi d'Ohm, code des couleurs, associations)." },
+      { id: "tp_pb", k: "x", l: "Quels problèmes techniques avez-vous rencontrés ? (plusieurs réponses possibles)", o: ["Aucun", "Connexion internet", "Identifiant ou code", "Page bloquée ou bug", "Valeurs non enregistrées", "Téléphone peu adapté", "Autre"] },
+      { id: "tp_pref", k: "c", l: "Pour les TP, vous préférez", o: ["TP virtuels uniquement", "TP en salle uniquement", "Les deux combinés"] } ] },
+    { t: "6. L'évaluation", s: "1 = pas du tout d'accord · 5 = tout à fait d'accord", q: [
+      { id: "devoir", k: "s", l: "Le devoir surveillé correspondait à ce qui avait été traité en cours et en TD." },
+      { id: "revision", k: "s", l: "Le support de révision (sujet et corrigé) m'a aidé à préparer le devoir." } ] },
+    { t: "7. Bilan", q: [
+      { id: "note", k: "c", l: "Votre note globale du module (sur 10)", o: ["0","1","2","3","4","5","6","7","8","9","10"], ten: true },
+      { id: "libre", k: "t", l: "Les points forts du module, et ce qu'il faudrait améliorer (y compris sur la plateforme PhysiqueFacile)", opt: true } ] }
+  ];
+  const DONE0 = "tp2_eval_phenomenes_ok_"; let DONE = DONE0;
+  const zone = document.getElementById("zone");
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const sess = () => { try { const s = JSON.parse(localStorage.getItem("tp2_session")); return s && s.etudiant ? s : null; } catch (e) { return null; } };
+  const dev = () => { try { return JSON.parse(localStorage.getItem("tp2_device")) || ""; } catch (e) { return ""; } };
+  const post = o => fetch(window.SITE_CONFIG.crEndpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(o) }).then(r => r.json());
+  const merci = () => { zone.innerHTML = '<div class="merci"><b>Merci, ta réponse est enregistrée !</b><span>Ton avis aidera à améliorer le module et la plateforme PhysiqueFacile.</span></div>'; };
+  let n = 0; const all = [];
+  S.forEach(s => s.q.forEach(q => { q.num = ++n; all.push(q); }));
+  const qHTML = q => {
+    const head = `<div class="lab"><span class="n">${q.num}.</span>${esc(q.l)}${q.opt ? ' <span style="color:var(--muted);font-weight:400">(facultatif)</span>' : ""}</div>`;
+    if (q.k === "s") return `<div class="q" data-id="${q.id}">${head}<div class="scale" role="radiogroup">${[1,2,3,4,5].map(v => `<label><input type="radio" name="${q.id}" value="${v}"><span>${v}</span></label>`).join("")}</div><div class="ends"><span>${ACC[0]}</span><span>${ACC[1]}</span></div></div>`;
+    if (q.k === "c" || q.k === "x") return `<div class="q" data-id="${q.id}">${head}<div class="opts${q.ten ? " ten" : ""}">${q.o.map(v => `<label><input type="${q.k === "x" ? "checkbox" : "radio"}" name="${q.id}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join("")}</div></div>`;
+    if (q.k === "m") return `<div class="q" data-id="${q.id}">${head}<div class="mx">${q.r.map(([rid, rl]) => `<div class="row" data-id="${rid}"><b>${esc(rl)}</b><div class="opts">${q.o.map(v => `<label><input type="radio" name="${rid}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join("")}</div></div>`).join("")}</div></div>`;
+    return `<div class="q" data-id="${q.id}">${head}<textarea name="${q.id}" maxlength="1500"></textarea></div>`;
+  };
+  function form() {
+    zone.innerHTML = `<form id="f" novalidate><div class="prog" id="prog">0 / ${n} questions répondues<i><b></b></i></div>` +
+      S.map(s => `<section class="sec"><h2>${esc(s.t)}</h2>${s.s ? `<p class="sub">${esc(s.s)}</p>` : ""}${s.q.map(qHTML).join("")}</section>`).join("") +
+      `<div class="send"><button class="btn main" type="submit">Envoyer mes réponses</button><p class="msg" id="m"></p></div></form>`;
+    const f = document.getElementById("f");
+    const val = q => {
+      if (q.k === "t") return f.elements[q.id].value.trim();
+      if (q.k === "x") return [...f.querySelectorAll(`input[name="${q.id}"]:checked`)].map(i => i.value).join(" ; ");
+      if (q.k === "m") return q.r.map(([rid]) => (f.querySelector(`input[name="${rid}"]:checked`) || {}).value || "");
+      return (f.querySelector(`input[name="${q.id}"]:checked`) || {}).value || "";
+    };
+    const ok = q => q.opt || (q.k === "m" ? val(q).every(Boolean) : !!val(q));
+    const prog = () => { const d = all.filter(q => q.k === "t" ? !!val(q) : ok(q) && !q.opt).length; document.getElementById("prog").firstChild.nodeValue = `${d} / ${n} questions répondues`; document.querySelector("#prog b").style.width = (100 * d / n) + "%"; };
+    f.addEventListener("change", e => { const box = e.target.closest(".q"); if (box) box.classList.remove("miss");
+      if (e.target.name === "tp_pb" && e.target.value === "Aucun" && e.target.checked) f.querySelectorAll('input[name="tp_pb"]').forEach(i => { if (i.value !== "Aucun") i.checked = false; });
+      else if (e.target.name === "tp_pb" && e.target.checked) { const a = f.querySelector('input[name="tp_pb"][value="Aucun"]'); if (a) a.checked = false; }
+      prog(); });
+    f.addEventListener("input", prog);
+    f.addEventListener("submit", async e => {
+      e.preventDefault(); const m = document.getElementById("m");
+      const miss = all.filter(q => !ok(q));
+      f.querySelectorAll(".q").forEach(b => b.classList.remove("miss"));
+      if (miss.length) { miss.forEach(q => f.querySelector(`.q[data-id="${q.id}"]`).classList.add("miss")); m.className = "msg bad"; m.textContent = `Il reste ${miss.length} question(s) sans réponse (en rouge).`; f.querySelector(`.q[data-id="${miss[0].id}"]`).scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      const rep = [];
+      all.forEach(q => { if (q.k === "m") { const v = val(q); q.r.forEach(([rid, rl], i) => rep.push([`${q.num}. Maîtrise – ${rl.split(" (")[0]}`, v[i]])); } else rep.push([`${q.num}. ${q.l}`.slice(0, 120), val(q)]); });
+      const s = sess(); if (!s) { location.reload(); return; }
+      const btn = f.querySelector("button"); btn.disabled = true; m.className = "msg"; m.textContent = "Envoi…";
+      try {
+        let R = null; for (let k = 0; k < 4; k++) { R = await post({ action: "evalModule", carte: s.etudiant.carte, code: s.code, device: dev(), rep }); if (R && !R.busy) break; await new Promise(r => setTimeout(r, 2500 * (k + 1))); }
+        if (R && R.ok) { try { localStorage.setItem(DONE, "1"); } catch (x) {} merci(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+        if (R && R.deja) { try { localStorage.setItem(DONE, "1"); } catch (x) {} merci(); return; }
+        btn.disabled = false; m.className = "msg bad"; m.textContent = (R && R.error) || "L'envoi a échoué. Réessaie dans un instant.";
+      } catch (err) { btn.disabled = false; m.className = "msg bad"; m.textContent = "Pas de connexion internet : tes réponses restent sur la page, réessaie dans un instant."; }
+    });
+  }
+  function start() {
+    const s = sess(); if (!s) return;   // l'écran de connexion d'acces.js s'affiche
+    DONE = DONE0 + s.etudiant.carte;
+    let done = false; try { done = localStorage.getItem(DONE) === "1"; } catch (e) {}
+    if (done) return merci();
+    form();
+    post({ action: "evalModule", check: true, carte: s.etudiant.carte, code: s.code, device: dev() }).then(R => { if (R && R.deja) { try { localStorage.setItem(DONE, "1"); } catch (e) {} merci(); } }).catch(() => {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+</script>
+</body>
+</html>
